@@ -90,7 +90,6 @@ body{font-family:'IM Fell English','EB Garamond',Georgia,serif}
 #bg{animation:drift 40s ease-in-out infinite alternate}
 @keyframes drift{from{transform:scale(1.05) translateX(-12px)}to{transform:scale(1.12) translateX(12px)}}
 #vig{background:radial-gradient(ellipse at 50% 45%,transparent 0,rgba(0,0,0,.6) 50%,rgba(0,0,0,.97) 100%);animation:beat calc(3.2s - var(--pres,0)*2s) ease-in-out infinite}
-#vig::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 42%,rgba(140,0,0,.6) 100%);opacity:calc(var(--pres,0)*.9)}
 @keyframes beat{0%,100%{opacity:1}50%{opacity:.76}}
 .fogl{position:fixed;left:-30%;right:-30%;bottom:-8%;height:55%;z-index:2;pointer-events:none;opacity:.38;background:radial-gradient(ellipse 40% 55% at 25% 70%,rgba(140,165,150,.4),transparent 70%),radial-gradient(ellipse 45% 50% at 75% 80%,rgba(120,145,135,.32),transparent 70%);animation:fogd 46s ease-in-out infinite alternate}
 .fogl.b{bottom:auto;top:-12%;opacity:.22;animation-duration:64s;animation-direction:alternate-reverse}
@@ -258,9 +257,9 @@ function move(dx,dy){
   if(IMEDIATO){const sl=solveFrom(A.p,B.p);if(!sl||steps+offset+sl.length>N){breakLink();return}}
   if(onExit(A)!==onExit(B))throttled("Uma repousa na luz. A outra ainda vaga. Repouso não é permanência.");
   else if(!ca||!cb)throttled(!ca?"A da esquerda hesita.":"A da direita hesita.");
-  pushProg();
+  setFace(.5*fadeT);pushProg();
 }
-function calcFocus(){extra=Math.max(0,steps+offset-N);fadeT=0;presT=Math.min(1,Math.max(0,steps+offset)/N)}
+function calcFocus(){const eff=steps+offset;extra=Math.max(0,eff-N);fadeT=Math.min(1,Math.max(0,(eff-(N-10))/10));presT=Math.min(1,Math.max(0,eff)/N)}
 function win(){
   playing=won=true;gstat="venceu";fadeT=extra?fadeT*.5:0;setFace(.85);pushProg();
   say(extra===0?"As duas vontades se uniram. O Bicéfalo curva as cabeças diante de Klaus. O elo se firma, limpo."
@@ -384,7 +383,7 @@ function setRen(n,first){
 }
 function focusChanged(){
   if(!$("game").classList.contains("on")||won)return;
-  calcFocus();setFace(extra>0?.5*fadeT:0);
+  calcFocus();setFace(.5*fadeT);
   if(playing&&extra>0)breakLink();else pushProg();
 }
 function doCmd(c){
